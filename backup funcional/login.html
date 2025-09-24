@@ -1,0 +1,125 @@
+<!-- login.html -->
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* “Modal” autónomo: centra el card sobre fondo tenue cuando se carga solo */
+        
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 0, 0, .4);
+        }
+        
+        .login-card {
+            width: min(420px, 92vw);
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+        
+        .login-card h2 {
+            margin: 0 0 8px
+        }
+        
+        .login-card small {
+            opacity: .8
+        }
+        
+        .field {
+            margin-top: 16px
+        }
+        
+        .field label {
+            display: block;
+            font-size: .9rem;
+            margin-bottom: 6px
+        }
+        
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0b1220;
+            color: #e2e8f0;
+        }
+        
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 0;
+            cursor: pointer
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+            color: white
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #e2e8f0
+        }
+        
+        .error {
+            margin-top: 10px;
+            color: #fecaca;
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <section class="login-card">
+        <h2>Iniciar sesión</h2>
+        <small>Usa tus credenciales para entrar</small>
+
+        <form action="php/login.php" method="post" autocomplete="off">
+            <div class="field">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+
+            <div class="field">
+                <label for="rol">Rol</label>
+                <select id="rol" name="rol" required>
+          <option value="usuario">Usuario</option>
+          <option value="cajero">Cajero</option>
+          <option value="admin">Administrador</option>
+        </select>
+            </div>
+
+            <div class="actions">
+                <a class="btn btn-ghost" href="index.html">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Entrar</button>
+            </div>
+
+            <p class="error" id="errMsg">Credenciales inválidas o usuario bloqueado</p>
+        </form>
+    </section>
+</body>
+
+</html>

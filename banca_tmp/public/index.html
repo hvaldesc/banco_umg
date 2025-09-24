@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Banco UMG</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/UMG_logo.png/120px-UMG_logo.png" alt="logo">
+        <h1>Banco UMG</h1>
+        <nav class="nav">
+            <a href="index.html">Inicio</a>
+            <a href="../app/app.php?p=login_admin">Admin</a>
+            <a href="../app/app.php?p=login_cashier">Cajero</a>
+            <a href="../app/app.php?p=login_user">Usuario</a>
+            <a href="../app/app.php?p=register_user">Registro</a>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Bienvenido al Banco UMG</h2>
+            <p>Esta es la página de inicio <b>estática</b> (HTML + CSS sin PHP). Las funcionalidades están en <code>app.php</code>.</p>
+            <div class="grid-3">
+                <a class="btn" href="../app/app.php?p=login_admin">Panel Admin</a>
+                <a class="btn" href="../app/app.php?p=login_cashier">Panel Cajero</a>
+                <a class="btn" href="../app/app.php?p=login_user">Panel Usuario</a>
+            </div>
+        </div>
+    </div>
+    <footer class="container small">
+        <p>Proyecto académico — HTML/CSS/PHP/MySQL (sin JS)</p>
+    </footer>
+</body>
+
+</html>

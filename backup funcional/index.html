@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Banco UMG — Proyecto #2</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Evitar cache (para que no persista lo último escrito) -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <!-- Estilos mínimos del modal (solo esta página) -->
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999
+        }
+        
+        .modal:target {
+            display: flex
+        }
+        
+        .modal-card {
+            width: min(420px, 92vw);
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            position: relative
+        }
+        
+        .modal-card h3 {
+            margin: 0 0 10px
+        }
+        
+        .field {
+            margin-top: 12px
+        }
+        
+        .field label {
+            display: block;
+            font-size: .9rem;
+            margin-bottom: 6px
+        }
+        
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0b1220;
+            color: #e2e8f0
+        }
+        
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 0;
+            cursor: pointer
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+            color: #fff
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            text-decoration: none
+        }
+        
+        .close-x {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: bold
+        }
+        
+        #login-admin:target,
+        #login-cajero:target,
+        #login-usuario:target {
+            display: flex
+        }
+    </style>
+
+    <!-- Reseteo de formularios al abrir/cerrar modales y al volver con back/forward -->
+    <script>
+        (function() {
+            function resetVisibleModalForms() {
+                document.querySelectorAll('.modal:target form[data-reset-on-open]').forEach(function(f) {
+                    try {
+                        f.reset();
+                    } catch (e) {}
+                    f.querySelectorAll('input[type="password"], input[type="email"]').forEach(function(i) {
+                        i.value = '';
+                    });
+                });
+            }
+            window.addEventListener('DOMContentLoaded', resetVisibleModalForms);
+            window.addEventListener('hashchange', resetVisibleModalForms);
+            window.addEventListener('pageshow', function() {
+                resetVisibleModalForms();
+            });
+        })();
+    </script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <img src="assets/img/logo.png" alt="Banco UMG" class="logo logo-crop">
+                <div class="brand-text">
+                    <h1>Banco UMG</h1>
+                    <small>Sistema de Banca en Línea</small>
+                </div>
+            </div>
+
+            <!-- ===== HAMBURGER AL CENTRO (sin JS) ===== -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+            <label for="nav-toggle" class="hamburger" aria-label="Abrir menú" title="Menú">
+        <span></span><span></span><span></span>
+      </label>
+
+            <!-- ===== NAV PRINCIPAL ===== -->
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="#login-admin" class="nav-link">
+                            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"/>
+              </svg>
+                            <span>Administración</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#login-cajero" class="nav-link">
+                            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
+              </svg>
+                            <span>Cajero</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#login-usuario" class="nav-link">
+                            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"/>
+              </svg>
+                            <span>Usuario</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./app.php?p=register_user" class="nav-link">
+                            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+              </svg>
+                            <span>Registro</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card">
+            <div class="content">
+                <div class="section">
+                    <h2>Bienvenido</h2>
+                    <p>Portal de pruebas para el proyecto de Banca en Línea. Usa los enlaces del menú para probar las secciones.</p>
+                    <p class="note">Portada estática (HTML/CSS). Las acciones dinámicas se encuentran en <code>/app.php</code>.</p>
+                </div>
+                <aside class="section small">
+                    <h3>Estado</h3>
+                    <p class="note">MySQL como motor de Base de Datos.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="small">Proyecto UMG — Banco UMG. Entregable: HTML/CSS/PHP/MySQL.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== MODALES ===================== -->
+
+    <!-- ADMIN -->
+    <div id="login-admin" class="modal modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-labelledby="ttl-admin">
+            <a class="close-x" href="#" aria-label="Cerrar">×</a>
+            <h3 id="ttl-admin">Iniciar sesión — Administrador</h3>
+            <form method="post" action="app.php?p=login_submit" autocomplete="off" data-reset-on-open>
+                <input type="hidden" name="rol" value="admin">
+                <!-- Campos trampa para desactivar autofill agresivo -->
+                <input type="text" name="fake_user_admin" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="username" tabindex="-1" aria-hidden="true">
+                <input type="password" name="fake_pass_admin" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="new-password" tabindex="-1" aria-hidden="true">
+
+                <div class="field">
+                    <label for="correo_admin">Correo</label>
+                    <input id="correo_admin" name="correo" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                </div>
+                <div class="field">
+                    <label for="pass_admin">Contraseña</label>
+                    <input id="pass_admin" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="#">Cancelar</a>
+                    <button class="btn btn-primary" type="submit">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CAJERO -->
+    <div id="login-cajero" class="modal modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-labelledby="ttl-cajero">
+            <a class="close-x" href="#" aria-label="Cerrar">×</a>
+            <h3 id="ttl-cajero">Iniciar sesión — Cajero</h3>
+            <form method="post" action="app.php?p=login_submit" autocomplete="off" data-reset-on-open>
+                <input type="hidden" name="rol" value="cajero">
+                <!-- Trampas -->
+                <input type="text" name="fake_user_caj" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="username" tabindex="-1" aria-hidden="true">
+                <input type="password" name="fake_pass_caj" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="new-password" tabindex="-1" aria-hidden="true">
+
+                <div class="field">
+                    <label for="correo_caj">Correo</label>
+                    <input id="correo_caj" name="correo" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                </div>
+                <div class="field">
+                    <label for="pass_caj">Contraseña</label>
+                    <input id="pass_caj" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="#">Cancelar</a>
+                    <button class="btn btn-primary" type="submit">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- USUARIO -->
+    <div id="login-usuario" class="modal modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-labelledby="ttl-usuario">
+            <a class="close-x" href="#" aria-label="Cerrar">×</a>
+            <h3 id="ttl-usuario">Iniciar sesión — Usuario</h3>
+            <form method="post" action="app.php?p=login_submit" autocomplete="off" data-reset-on-open>
+                <input type="hidden" name="rol" value="usuario">
+                <!-- Trampas -->
+                <input type="text" name="fake_user_usr" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="username" tabindex="-1" aria-hidden="true">
+                <input type="password" name="fake_pass_usr" style="position:absolute;left:-9999px;height:0;opacity:0" autocomplete="new-password" tabindex="-1" aria-hidden="true">
+
+                <div class="field">
+                    <label for="correo_usr">Correo</label>
+                    <input id="correo_usr" name="correo" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                </div>
+                <div class="field">
+                    <label for="pass_usr">Contraseña</label>
+                    <input id="pass_usr" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-ghost" href="#">Cancelar</a>
+                    <button class="btn btn-primary" type="submit">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- =================================================== -->
+</body>
+
+</html>
